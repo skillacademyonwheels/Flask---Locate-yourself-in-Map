@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body{
+            background-color: aqua;
+            background-size: cover;
+        }
+        #myh1{
+            margin: auto;
+            width: 80%;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.5rem;
+            background-color: antiquewhite;
+
+        }
+        form{
+            margin: 10px;
+            border: 2px solid black;
+            background-color: seashell;
+            color: brown;
+        }
+    
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="myh1">Flask App: Locate yourself in Map</h1>
+    <form action="/getlocation" method="post">
+        <fieldset><legend></legend>
+        <Label><b>Location :</b> </Label>
+        <input type="text" name="location">
+        <br><br><button type="submit" name="submit">Click Here</button>
+        </fieldset>
+    </form>
+        <div id="mydiv">
+            {% if data and data.address %}
+        
+            <h2> Address- {{data.address}}</h2>
+            <p> State : {{data.state}} </p>
+            <p> Country : {{data.country}} </p>
+            
+        
+            {% else %}
+            <p> {{error}} </p>
+        
+            {% endif %}
+        </div>
+
+</body>
+</html>
